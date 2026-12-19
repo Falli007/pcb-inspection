@@ -1,0 +1,18 @@
+dataset:
+  url: https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar
+  size_bytes: 1929840640
+  # S3 multipart checksum. The publisher lists no checksum, so this is the server's own ETag.
+  # The part size was found by matching the ETag against the downloaded file.
+  etag: 05c830591a1172938cb714895c9e0cfb-113
+  etag_part_bytes: 17179870
+  # Only these folders are unpacked. The archive also holds eight unrelated products.
+  unpack: [pcb1, pcb2, pcb3, pcb4, split_csv, LICENSE-DATASET]
+
+near_duplicates:
+  # Set from the score gap on all four boards, see DECISIONS.md.
+  threshold: 0.94
+
+splits:
+  seed: 20261219
+  normal: {train: 0.6, val: 0.2, test: 0.2}
+  fault: {val: 0.4, test: 0.6}

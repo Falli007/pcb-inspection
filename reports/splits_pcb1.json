@@ -1,0 +1,35 @@
+{
+  "train": {
+    "normal": 602,
+    "normal_turned": 128,
+    "fault": 0,
+    "fault_turned": 0,
+    "fault_strata": {}
+  },
+  "val": {
+    "normal": 201,
+    "normal_turned": 43,
+    "fault": 42,
+    "fault_turned": 40,
+    "fault_strata": {
+      "bent": 6,
+      "melt": 19,
+      "missing": 7,
+      "mixed": 4,
+      "scratch": 6
+    }
+  },
+  "test": {
+    "normal": 201,
+    "normal_turned": 43,
+    "fault": 58,
+    "fault_turned": 55,
+    "fault_strata": {
+      "bent": 8,
+      "melt": 27,
+      "missing": 10,
+      "mixed": 5,
+      "scratch": 8
+    }
+  }
+}

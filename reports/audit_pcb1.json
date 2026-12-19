@@ -1,0 +1,118 @@
+{
+  "board": "pcb1",
+  "images": {
+    "normal": 1004,
+    "fault": 100
+  },
+  "sizes": {
+    "1404x1070": 1104
+  },
+  "fault_labels": {
+    "melt": 46,
+    "missing": 17,
+    "bent": 14,
+    "scratch": 14,
+    "melt|scratch": 5,
+    "bent|melt": 1,
+    "missing|scratch": 1,
+    "melt|missing": 1,
+    "melt|missing|scratch": 1
+  },
+  "fault_strata": {
+    "melt": 46,
+    "missing": 17,
+    "bent": 14,
+    "scratch": 14,
+    "mixed": 9
+  },
+  "corrupt": {},
+  "files": {
+    "listed_but_missing": [],
+    "on_disk_but_unlisted": []
+  },
+  "masks": {
+    "problems": {},
+    "values_by_fault_type": {
+      "bent": [
+        1
+      ],
+      "melt": [
+        2
+      ],
+      "missing": [
+        4
+      ],
+      "scratch": [
+        3
+      ]
+    },
+    "fault_area_fraction": {
+      "min": 0.000766,
+      "median": 0.001982,
+      "max": 0.127259
+    }
+  },
+  "exact_duplicate_files": [],
+  "near_duplicates": {
+    "threshold": 0.94,
+    "pairs": [
+      {
+        "a": "pcb1/Data/Images/Normal/0187.JPG",
+        "b": "pcb1/Data/Images/Normal/0188.JPG",
+        "score": 0.9942
+      },
+      {
+        "a": "pcb1/Data/Images/Normal/0042.JPG",
+        "b": "pcb1/Data/Images/Normal/0043.JPG",
+        "score": 0.9828
+      }
+    ],
+    "highest_score_below_threshold": 0.7987
+  },
+  "way_up": {
+    "normal_turned": 0.2131,
+    "fault_turned": 0.95
+  },
+  "shortcuts": {
+    "turned": {
+      "auroc": 0.8684,
+      "ci95": [
+        0.8414,
+        0.8894
+      ],
+      "separation": 0.8684
+    },
+    "brightness": {
+      "auroc": 0.3252,
+      "ci95": [
+        0.2757,
+        0.376
+      ],
+      "separation": 0.6748
+    },
+    "colour_cast": {
+      "auroc": 0.7867,
+      "ci95": [
+        0.7495,
+        0.8199
+      ],
+      "separation": 0.7867
+    },
+    "texture": {
+      "auroc": 0.3267,
+      "ci95": [
+        0.2737,
+        0.3812
+      ],
+      "separation": 0.6733
+    },
+    "n_bytes": {
+      "auroc": 0.3144,
+      "ci95": [
+        0.2549,
+        0.3752
+      ],
+      "separation": 0.6856
+    }
+  }
+}
