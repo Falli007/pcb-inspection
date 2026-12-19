@@ -18,6 +18,7 @@ SPLIT_COLUMNS = [
 
 
 def run_download() -> None:
+    """Fetch the archive, prove it is intact and unpack the circuit boards."""
     cfg = config.load_config("data")["dataset"]
     archive = download(
         cfg["url"], config.ARCHIVE, cfg["size_bytes"], cfg["etag"], cfg["etag_part_bytes"]
@@ -36,7 +37,7 @@ def run_prepare(boards: list[str]) -> None:
 
         df = audit.table
         df["split"] = assign_splits(df, shares["normal"], shares["fault"], shares["seed"])
-        check_splits(df)
+        check_splits(df)  # refuse to write a split file that breaks the rules
         config.SPLITS.mkdir(exist_ok=True)
         df[SPLIT_COLUMNS].to_csv(config.SPLITS / f"{board}.csv", index=False)
         summary = summarise(df)
@@ -45,6 +46,7 @@ def run_prepare(boards: list[str]) -> None:
 
 
 def summarise(df: pd.DataFrame) -> dict[str, dict[str, object]]:
+    """Count images per split, including how many are photographed the less common way up."""
     out: dict[str, dict[str, object]] = {}
     for name in SPLIT_NAMES:
         part = df[df["split"] == name]
@@ -60,6 +62,7 @@ def summarise(df: pd.DataFrame) -> dict[str, dict[str, object]]:
 
 
 def _write_json(path: Path, obj: object) -> None:
+    """Write indented JSON, so that changes to results are readable in a git diff."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2) + "\n")
 

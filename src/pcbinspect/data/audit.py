@@ -12,6 +12,7 @@ from pcbinspect.data.images import auroc, measure_all, near_duplicate_pairs, ori
 from pcbinspect.data.index import load_index, unlisted_files
 from pcbinspect.data.splits import group_ids
 
+# Properties that should say nothing about whether a board is faulty.
 NUISANCES = ("turned", "brightness", "colour_cast", "texture", "n_bytes")
 BOOTSTRAPS = 1000
 
@@ -23,9 +24,11 @@ class Audit:
 
 
 def audit_board(root: Path, board: str, threshold: float, seed: int) -> Audit:
+    """Measure every image of one board type, group duplicates and summarise the findings."""
     index = load_index(root, board)
     measured = measure_all(root, index["image"])
     corrupt = {m.image: m.error for m in measured if m.error}
+    # Unreadable images are reported and then dropped, so they never reach a split.
     ok = [m for m in measured if not m.error]
     df = index[~index["image"].isin(corrupt)].reset_index(drop=True)
 
@@ -34,6 +37,7 @@ def audit_board(root: Path, board: str, threshold: float, seed: int) -> Audit:
     for name in ("width", "height", "sha256", "pixel_sha256", *NUISANCES[1:]):
         df[name] = [getattr(m, name) for m in ok]
 
+    # Near-duplicates and exact copies both tie images into groups that must stay together.
     pairs = near_duplicate_pairs(thumbs, np.stack([m.detail for m in ok]))
     scores = sorted((s for *_, s in pairs), reverse=True)
     close = sorted(((i, j, s) for i, j, s in pairs if s >= threshold), key=lambda p: -p[2])
@@ -82,6 +86,7 @@ def _audit_masks(root: Path, faults: pd.DataFrame) -> dict[str, Any]:
     problems, areas = {}, []
     values: dict[str, set[int]] = {}
     for row in faults.itertuples():
+        # Masks hold a small integer per fault type. Zero is background.
         with Image.open(root / row.mask) as im:
             mask = np.asarray(im)
         if mask.shape != (row.height, row.width):
@@ -111,6 +116,7 @@ def _shortcuts(df: pd.DataFrame, seed: int) -> dict[str, dict[str, float]]:
     out = {}
     for name in NUISANCES:
         x = df[name].to_numpy(dtype=float)
+        # Resample faults and normals separately, so every replicate keeps the class sizes.
         rng = np.random.default_rng(seed)
         boot = []
         for _ in range(BOOTSTRAPS):

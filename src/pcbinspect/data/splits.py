@@ -14,11 +14,11 @@ SPLIT_NAMES = ("train", "val", "test")
 
 def group_ids(n: int, pairs: Iterable[tuple[int, int]]) -> np.ndarray:
     """Connected components: if A matches B and B matches C, all three stay together."""
-    parent = list(range(n))
+    parent = list(range(n))  # union-find: every image starts as its own group
 
     def find(i: int) -> int:
         while parent[i] != i:
-            parent[i] = parent[parent[i]]
+            parent[i] = parent[parent[i]]  # shorten the path for next time
             i = parent[i]
         return i
 
@@ -44,6 +44,8 @@ def assign_splits(
     if fault.get("train", 0):
         raise ValueError("Faulty boards must never be used for training")
 
+    # Sort groups, not images, into strata. One faulty photo makes the whole group faulty,
+    # which keeps its normal-looking duplicates out of training.
     strata: dict[str, list[int]] = {}
     sizes = df.groupby("group").size()
     for group, rows in df.groupby("group"):
@@ -62,6 +64,7 @@ def assign_splits(
         groups.sort(key=lambda g: -sizes[g])  # stable, so big groups first, then shuffled order
         total = sum(sizes[g] for g in groups)
         need = {s: shares[s] * total for s in SPLIT_NAMES if shares.get(s)}
+        # Give each group to whichever split is furthest below its share.
         for g in groups:
             target = max(need, key=lambda s: need[s] / (shares[s] * total))
             chosen[g] = target
@@ -77,6 +80,7 @@ def check_splits(df: pd.DataFrame) -> None:
         raise ValueError("An image has no valid split")
     if df.loc[df["split"] == "train", "is_fault"].any():
         raise ValueError("A faulty board is in the training split")
+    # A group is the near-duplicate check. The hashes catch exact copies independently.
     for column in ("group", "sha256", "pixel_sha256"):
         if (df.groupby(column)["split"].nunique() > 1).any():
             raise ValueError(f"Images sharing a {column} are in different splits")

@@ -1,0 +1,58 @@
+{
+  "shortcut_separation": {
+    "pcb1": {
+      "way up": 0.8684,
+      "background brightness": 0.6748,
+      "background colour": 0.7867,
+      "background texture": 0.6733
+    },
+    "pcb2": {
+      "way up": 0.5135,
+      "background brightness": 0.7712,
+      "background colour": 0.6264,
+      "background texture": 0.7097
+    },
+    "pcb3": {
+      "way up": 0.52,
+      "background brightness": 0.7276,
+      "background colour": 0.5222,
+      "background texture": 0.5052
+    },
+    "pcb4": {
+      "way up": 0.5005,
+      "background brightness": 0.7123,
+      "background colour": 0.8466,
+      "background texture": 0.5902
+    }
+  },
+  "near_duplicates": {
+    "pcb1": {
+      "duplicate pairs": 2.0,
+      "lowest duplicate": 0.9828,
+      "highest non-duplicate": 0.7987,
+      "thumbnail, lowest duplicate": 0.9948,
+      "thumbnail, highest non-duplicate": 0.9727
+    },
+    "pcb2": {
+      "duplicate pairs": 1.0,
+      "lowest duplicate": 0.9766,
+      "highest non-duplicate": 0.8793,
+      "thumbnail, lowest duplicate": 0.9967,
+      "thumbnail, highest non-duplicate": 0.9798
+    },
+    "pcb3": {
+      "duplicate pairs": 0.0,
+      "lowest duplicate": null,
+      "highest non-duplicate": 0.8425,
+      "thumbnail, lowest duplicate": null,
+      "thumbnail, highest non-duplicate": 0.9857
+    },
+    "pcb4": {
+      "duplicate pairs": 3.0,
+      "lowest duplicate": 0.9884,
+      "highest non-duplicate": 0.9069,
+      "thumbnail, lowest duplicate": 0.9974,
+      "thumbnail, highest non-duplicate": 0.9895
+    }
+  }
+}

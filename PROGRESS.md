@@ -22,6 +22,7 @@ run in a Linux virtual machine on the Mac, which has no access to MPS and only 3
 - [x] Audit: counts, sizes, fault types, masks, corrupt files, duplicates, shortcuts
 - [x] Seeded, stratified, group-aware splits for pcb1
 - [x] Tests, including a fresh duplicate search across the real splits
+- [x] Development notebook, executed with outputs
 - [ ] pcb2, pcb3 and pcb4, once pcb1 works end to end
 
 ## Phase 2: models

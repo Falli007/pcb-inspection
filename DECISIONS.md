@@ -1,7 +1,8 @@
 # Decisions
 
-Newest last. Figures quoted here come from `reports/audit_pcb1.json` and `reports/splits_pcb1.json`
-unless marked "exploratory", which means a one-off check whose output was not saved.
+Newest last. Figures come from `reports/audit_pcb1.json` and `reports/splits_pcb1.json` for pcb1, and from
+`reports/exploration.json` for comparisons across boards. The notebook in `notebooks/` writes the last
+one. The single exception, a check by eye, is marked as such.
 
 ## Phase 1: data and splits
 
@@ -20,10 +21,9 @@ rate drive cost, so validation and test get a generous share of normals. The pri
 images.
 
 **5. Near-duplicates are found by fine texture, not layout.** A fixed camera makes all photos look
-alike, so ordinary perceptual hashing would either miss duplicates or flag everything. The score is
-the peak correlation of high-passed images, allowing a 10% shift and a 180 degree turn. In an
-exploratory run over all four boards, six pairs scored 0.977 or more and nothing else scored
-above 0.91. The threshold of 0.94 sits in that gap. No labels were used to set it.
+alike. Comparing thumbnails does separate the duplicates, but by a very thin margin. The score used is
+the peak correlation of high-passed images, allowing a 10% shift and a 180 degree turn. Over all four
+boards, six pairs scored 0.976 or more and nothing else scored above 0.907. The threshold of 0.94 sits in that gap. No labels were used to set it.
 
 **6. Known gap: the same physical board photographed twice.** The detector finds repeated shots, not
 repeated boards. VisA does not identify individual boards, so a board could appear in both training
@@ -42,7 +42,11 @@ Turning the image does not turn the light source, so some cue may survive. The w
 result is the check on that.
 
 **8. Orientation is estimated without labels.** Photos are compared with a running template and its
-180 degree turn. In an exploratory look at the 72 least certain pcb1 images, one was wrong.
+180 degree turn. Checked by eye, one of the 72 least certain pcb1 images was wrong.
 
-**9. Lighting differs by class in pcb2.** In an exploratory run, background brightness alone gave an
-AUROC of 0.77. This needs the same treatment when pcb2 is added.
+**9. Every board type has a shortcut, not only pcb1.** The strongest are background brightness for pcb2
+(0.77) and pcb3 (0.73), and background colour for pcb4 (0.85). These are AUROCs in whichever direction
+helps. Each needs its own control when that board is added.
+
+**10. Notebooks for development, modules for production.** Ideas are tried and plotted in `notebooks/`.
+What survives is rewritten in `src/` with tests, and nothing in `src/` imports from a notebook.

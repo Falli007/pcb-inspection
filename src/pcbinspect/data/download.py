@@ -36,6 +36,7 @@ def download(url: str, dest: Path, size_bytes: int, etag: str, part_bytes: int) 
         raise DownloadError(f"{dest} has the wrong size. Move it away and run again.")
 
     dest.parent.mkdir(parents=True, exist_ok=True)
+    # Bytes collect in a .part file, so an interrupted run can be told from a finished one.
     part = dest.with_name(dest.name + ".part")
     have = part.stat().st_size if part.exists() else 0
     if have > size_bytes:
@@ -50,10 +51,12 @@ def download(url: str, dest: Path, size_bytes: int, etag: str, part_bytes: int) 
             remote = resp.headers.get("ETag", "").strip('"')
             if remote and remote != etag:
                 raise DownloadError(f"The remote file has changed: ETag is {remote}, not {etag}")
+            # 206 means the server honoured the range. A 200 is the whole file, so start again.
             resumed = resp.status_code == requests.codes.partial_content
             with part.open("ab" if resumed else "wb") as f:
                 shutil.copyfileobj(_Body(resp), f, CHUNK)
 
+    # Check before renaming. Nothing downstream ever sees an incomplete or corrupt archive.
     got = part.stat().st_size
     if got != size_bytes:
         raise DownloadError(f"Have {got} of {size_bytes} bytes. Run again to resume.")
@@ -83,6 +86,7 @@ def unpack(archive: Path, dest: Path, keep: Collection[str]) -> int:
     The stdlib "data" filter rejects absolute paths, parent traversal, escaping links
     and device nodes. A marker file is written last, so a partial unpack is repeated.
     """
+    # Record what was unpacked, so changing the list of folders triggers a fresh unpack.
     marker = dest / ".unpacked"
     stamp = f"{archive.name} {' '.join(sorted(keep))}"
     if marker.exists() and marker.read_text().splitlines()[0] == stamp:

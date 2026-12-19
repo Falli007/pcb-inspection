@@ -18,6 +18,12 @@ pcbinspect = "pcbinspect.cli:main"
 
 [dependency-groups]
 dev = ["pytest==9.2.0", "ruff==0.17.8"]
+notebook = [
+    "ipykernel==7.4.0",
+    "jupyterlab==4.7.0",
+    "matplotlib==3.11.2",
+    "nbconvert==7.18.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -32,6 +38,10 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "ANN", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks are exploratory, so type hints are optional there.
+"notebooks/*.ipynb" = ["ANN"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
